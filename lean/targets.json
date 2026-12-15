@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-132010-BD9D-ReciprocalSeriesForSequencesWithPropertyP",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "d9f4556575057d75dce6042dfb63ed8aaf45ebd9e470e4b3af4eee85313d08fb",
+      "source": {
+        "revision": "05d04fbd06ae2dd79222ef98b01c176094bb870f",
+        "path": "README.md",
+        "sha256": "11e73f245ac61c6d532f7a0f39d950cd1f76f2db7f237d7d2552ec48e8e509af",
+        "authors": [
+          "Paul Erdős",
+          "András Sárközy"
+        ],
+        "locator": "Printed pp. 97–98. Property P is defined on p. 97. The convergence conjecture is in the paragraph beginning “Despite this counter-example” on p. 98.",
+        "prior_credit": "Erdős and Sárközy proved natural density zero in the 1970 paper and proposed reciprocal convergence separately. Erdős restated the convergence problem in 1977."
+      },
+      "reading": {
+        "en": {
+          "statement": "Must the reciprocal series $\\displaystyle\\sum_{a\\in A}\\frac1a$ converge for every $A$ satisfying the assumptions?",
+          "title": "Convergence of reciprocal series for Property P sequences (Erdős Problem 12)",
+          "value": "The target distinguishes convergence of the reciprocal series from density zero and captures a possible divergent example as a disproof."
+        },
+        "zh": {
+          "statement": "对每个满足假设的 $A$，倒数级数 $\\displaystyle\\sum_{a\\in A}\\frac1a$ 都收敛吗？",
+          "title": "性质 P 序列的倒数级数收敛问题（埃尔德什第 12 题）",
+          "value": "该命题刻画整个倒数级数是否收敛。若存在满足整除限制的发散例子，它将否证该命题。"
+        }
+      }
+    }
+  }
 }
