@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "d9f4556575057d75dce6042dfb63ed8aaf45ebd9e470e4b3af4eee85313d08fb",
-      "source": {
-        "revision": "43643c4ea3afb65a60d940f44c64490b7007e228",
-        "path": "README.md",
-        "sha256": "b481e1e09e8ee90b707f80ca05e45054e8168d81cb8a016ce144b339d7c060a8",
-        "authors": [
-          "Paul Erdős",
-          "András Sárközy"
-        ],
-        "locator": "Printed pp. 97–98. Property P is defined on p. 97. The convergence conjecture is in the paragraph beginning “Despite this counter-example” on p. 98.",
-        "prior_credit": "Erdős and Sárközy proved natural density zero in the 1970 paper and proposed reciprocal convergence separately. Erdős restated the convergence problem in 1977."
-      },
       "reading": {
         "en": {
           "statement": "Must the reciprocal series $\\displaystyle\\sum_{a\\in A}\\frac1a$ converge for every $A$ satisfying the assumptions?",
@@ -36,7 +23,44 @@
           "title": "性质 P 序列的倒数级数收敛问题（埃尔德什第 12 题）",
           "value": "该命题刻画整个倒数级数是否收敛。若存在满足整除限制的发散例子，它将否证该命题。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "无限性排除有限集合。严格正性排除零分母。严格递增条件要求两个被加的较大项彼此不同，且均大于作为除数的项。",
+        "correspondence": {
+          "conclusion": "对于每个满足假设的集合，按其元素求和的实数倒数级数有有限的和。",
+          "correspondence": "Lean 对自然数集合逐一量化，要求集合无限且每个元素严格大于零，再用三个有序成员表达性质 P，最后在集合的子类型上断言实数倒数族可求和。",
+          "definitions": "第 97 页定义性质 P，要求序列的任一项均不整除两个更大项的和。题稿按严格递增次序写成三个集合元素之间的条件。",
+          "hypotheses": "第 98 页以无限集合 A 为对象。双语稿把倒数级数的定义域明确为正整数，并在逐集合命题中继承第 97 页的性质 P。",
+          "reviewer": "site-review-VQ50qrys3mVeZXiDLGkyDxQYVfvlUmuGFs8Rvhyg3CA",
+          "scope": "第 98 页把统一常数上界接在收敛猜想之后，且另行提出计数函数的幂次界。当前目标覆盖逐集合收敛。",
+          "source_statement": "第 98 页以“Despite this counter-example”开头的段落猜想，每个满足性质 P 的集合的倒数级数都收敛。"
+        },
+        "dependencies": "目标导入 Mathlib，使用自然数集合、自然数整除和实数可求和性。将集合按升序枚举时，各有限子集都包含在某个有限初段中，所以非负项的通常级数收敛与该子类型上的可求和性等价。",
+        "domains": "整除和后两项的和在自然数中取值。求倒数时，将集合子类型中的元素先视为自然数，再嵌入实数。",
+        "evidence": {
+          "audit_sha256": "f48cd1d2e835bdc043884fbea3c78e1912c6722320f57ec72944a4c2b1d8c41c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "26cad310477f565064194bc4803821bd8d3e90c5ded47065ca2ab3792d133b1c"
+        },
+        "nonvacuity": "第 98 页给出的例子是所有模四余三的素数的平方。若其中一个素数整除另外两个素数的平方和，负一便是模该素数的平方剩余，与该素数模四余三矛盾。",
+        "preparer": "site-publication-43643c4ea3afb65a60d940f44c64490b7007e228",
+        "reviewer": "site-review-VQ50qrys3mVeZXiDLGkyDxQYVfvlUmuGFs8Rvhyg3CA",
+        "source_sha256": "b481e1e09e8ee90b707f80ca05e45054e8168d81cb8a016ce144b339d7c060a8",
+        "target_digest": "d9f4556575057d75dce6042dfb63ed8aaf45ebd9e470e4b3af4eee85313d08fb"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "András Sárközy"
+        ],
+        "locator": "Printed pp. 97–98. Property P is defined on p. 97. The convergence conjecture is in the paragraph beginning “Despite this counter-example” on p. 98.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Sárközy proved natural density zero in the 1970 paper and proposed reciprocal convergence separately. Erdős restated the convergence problem in 1977.",
+        "revision": "43643c4ea3afb65a60d940f44c64490b7007e228",
+        "sha256": "b481e1e09e8ee90b707f80ca05e45054e8168d81cb8a016ce144b339d7c060a8"
+      },
+      "state": "ready",
+      "target_digest": "d9f4556575057d75dce6042dfb63ed8aaf45ebd9e470e4b3af4eee85313d08fb"
     }
   }
 }
