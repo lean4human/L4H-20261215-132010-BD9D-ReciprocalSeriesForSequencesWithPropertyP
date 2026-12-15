@@ -1,0 +1,88 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A$ be an infinite set of positive integers.",
+      "id": "domain",
+      "lean_fragment": "∀ A : Set ℕ,\n    A.Infinite →\n    (∀ a ∈ A, 0 < a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume that for any $a,b,c\\in A$ with $a<b<c$, the integer $a$ does not divide $b+c$.",
+      "id": "property-p",
+      "lean_fragment": "(∀ a ∈ A, ∀ b ∈ A, ∀ c ∈ A, a < b → b < c → ¬ (a ∣ b + c))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must the reciprocal series $\\displaystyle\\sum_{a\\in A}\\frac1a$ converge for every $A$ satisfying the assumptions?",
+      "id": "convergence",
+      "lean_fragment": "Summable (fun a : A => (1 : ℝ) / ((a : ℕ) : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-43643c4ea3afb65a60d940f44c64490b7007e228",
+  "reading": {
+    "en": {
+      "contribution": "A proof would establish convergence for every eligible set. A single eligible set with a divergent reciprocal series would disprove the conjecture.",
+      "credit": "Paul Erdős and András Sárközy introduced Property P and proposed reciprocal convergence in their 1970 paper On the Divisibility Properties of Sequences of Integers.",
+      "motivation": "Erdős and Sárközy proved that every infinite set with Property P has density zero. They then asked whether the restriction on divisibility also forces the reciprocals to have a finite sum.",
+      "statement": "Must the reciprocal series $\\displaystyle\\sum_{a\\in A}\\frac1a$ converge for every $A$ satisfying the assumptions?",
+      "title": "Convergence of reciprocal series for Property P sequences (Erdős Problem 12)"
+    },
+    "zh": {
+      "contribution": "正面解答将证明每个满足条件的集合的倒数级数收敛。一个满足条件且倒数级数发散的集合即可否证该猜想。",
+      "credit": "Paul Erdős 与 András Sárközy 在 1970 年的论文《On the Divisibility Properties of Sequences of Integers》中定义了性质 P，并提出倒数级数收敛的猜想。",
+      "motivation": "Erdős 与 Sárközy 证明了每个满足性质 P 的无限集合的自然密度为零。他们随后问，这个整除限制是否还能保证各项倒数的和有限。",
+      "statement": "对每个满足假设的 $A$，倒数级数 $\\displaystyle\\sum_{a\\in A}\\frac1a$ 都收敛吗？",
+      "title": "性质 P 序列的倒数级数收敛问题（埃尔德什第 12 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-132010-BD9D-ReciprocalSeriesForSequencesWithPropertyP",
+  "review_scope": {
+    "boundary_cases": "无限性排除有限集合。严格正性排除零分母。严格递增条件要求两个被加的较大项彼此不同，且均大于作为除数的项。",
+    "correspondence": {
+      "conclusion": "对于每个满足假设的集合，按其元素求和的实数倒数级数有有限的和。",
+      "correspondence": "Lean 对自然数集合逐一量化，要求集合无限且每个元素严格大于零，再用三个有序成员表达性质 P，最后在集合的子类型上断言实数倒数族可求和。",
+      "definitions": "第 97 页定义性质 P，要求序列的任一项均不整除两个更大项的和。题稿按严格递增次序写成三个集合元素之间的条件。",
+      "hypotheses": "第 98 页以无限集合 A 为对象。双语稿把倒数级数的定义域明确为正整数，并在逐集合命题中继承第 97 页的性质 P。",
+      "reviewer": "site-review-VQ50qrys3mVeZXiDLGkyDxQYVfvlUmuGFs8Rvhyg3CA",
+      "scope": "第 98 页把统一常数上界接在收敛猜想之后，且另行提出计数函数的幂次界。当前目标覆盖逐集合收敛。",
+      "source_statement": "第 98 页以“Despite this counter-example”开头的段落猜想，每个满足性质 P 的集合的倒数级数都收敛。"
+    },
+    "dependencies": "目标导入 Mathlib，使用自然数集合、自然数整除和实数可求和性。将集合按升序枚举时，各有限子集都包含在某个有限初段中，所以非负项的通常级数收敛与该子类型上的可求和性等价。",
+    "domains": "整除和后两项的和在自然数中取值。求倒数时，将集合子类型中的元素先视为自然数，再嵌入实数。",
+    "nonvacuity": "第 98 页给出的例子是所有模四余三的素数的平方。若其中一个素数整除另外两个素数的平方和，负一便是模该素数的平方剩余，与该素数模四余三矛盾。",
+    "preparer": "site-publication-43643c4ea3afb65a60d940f44c64490b7007e228",
+    "reviewer": "site-review-VQ50qrys3mVeZXiDLGkyDxQYVfvlUmuGFs8Rvhyg3CA",
+    "source_sha256": "b481e1e09e8ee90b707f80ca05e45054e8168d81cb8a016ce144b339d7c060a8",
+    "target_digest": "d9f4556575057d75dce6042dfb63ed8aaf45ebd9e470e4b3af4eee85313d08fb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "András Sárközy"
+    ],
+    "locator": "Printed pp. 97–98. Property P is defined on p. 97. The convergence conjecture is in the paragraph beginning “Despite this counter-example” on p. 98.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Sárközy proved natural density zero in the 1970 paper and proposed reciprocal convergence separately. Erdős restated the convergence problem in 1977.",
+    "revision": "43643c4ea3afb65a60d940f44c64490b7007e228",
+    "sha256": "b481e1e09e8ee90b707f80ca05e45054e8168d81cb8a016ce144b339d7c060a8"
+  },
+  "source_digest": "b481e1e09e8ee90b707f80ca05e45054e8168d81cb8a016ce144b339d7c060a8",
+  "sources": {
+    "README.md": {
+      "sha256": "b481e1e09e8ee90b707f80ca05e45054e8168d81cb8a016ce144b339d7c060a8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ A : Set ℕ,\n    A.Infinite →\n    (∀ a ∈ A, 0 < a) →\n    (∀ a ∈ A, ∀ b ∈ A, ∀ c ∈ A, a < b → b < c → ¬ (a ∣ b + c)) →\n    Summable (fun a : A => (1 : ℝ) / ((a : ℕ) : ℝ))\n)\n",
+    "state": "preparing",
+    "target_digest": "d9f4556575057d75dce6042dfb63ed8aaf45ebd9e470e4b3af4eee85313d08fb"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "有限集未进入目标的前提，含零的集合也未进入目标的前提。正整数集合可唯一按递增顺序枚举。",
+      "clause": "domain",
+      "conclusion": "这两个前提限定性质 P 及倒数收敛所适用的集合，因而收敛断言逐集合成立。",
+      "definitions": "A.Infinite 表示集合 A 无限。成员条件下的 0 < a 表示 a 是正整数。",
+      "dependencies": "这个子句只用自然数集合、集合无限性以及自然数的严格序。",
+      "hypotheses": "给定集合后，Lean 以集合无限和所有成员严格为正作为两个前提。",
+      "nonvacuity": "所有模四余三的素数构成无限集，它们的平方构成第 98 页所举的无限正整数集合。",
+      "quantifiers": "外层全称量词遍历自然数的所有子集。正性条件遍历当前集合的每一个成员。",
+      "scope_and_credit": "第 97 页用严格递增整数序列表述问题，第 98 页的定理使用无限集合。冻结题稿把正性明确写在倒数级数的假设中。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两项相等的三元组不触发条件。两个不同的较大项总能交换次序排成递增三元组，而交换次序不改变它们的和。",
+      "clause": "property-p",
+      "conclusion": "对每个属于集合的严格递增三元组，首项均不整除后两项的和。",
+      "definitions": "自然数整除谓词的除数为首项，被除数为后两项在自然数中的和。",
+      "dependencies": "这个子句使用自然数的严格序、加法、整除及否定，承接前面的集合定义域。",
+      "hypotheses": "三个项都属于同一集合，并满足两段严格不等式。",
+      "nonvacuity": "第 98 页给出的例子是所有模四余三的素数的平方。若其中一个素数整除另外两个素数的平方和，负一便是模该素数的平方剩余，与该素数模四余三矛盾。",
+      "quantifiers": "对同一集合的每个成员三元组逐一量化，并在首项小于第二项且第二项小于第三项时应用限制。",
+      "scope_and_credit": "第 97 页称这项整除限制为性质 P。冻结稿的严格不等式逐一对应原文的首项与两个较大项。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "非负性保证任意有限子集的和受包含它的初段和控制，有限子集求和和递增序列的部分和因此给出同一种收敛条件。",
+      "clause": "convergence",
+      "conclusion": "每个合格集合的全部倒数在实数中可求和。按递增顺序列出集合元素，得到通常的收敛级数。",
+      "definitions": "集合的子类型以其每个元素为一个指标。把元素嵌入实数后取倒数，Summable 表示这些倒数有实数和。",
+      "dependencies": "本子句使用实数除法和 Mathlib 的 Summable。与通常的倒数级数对应时，用到有限子集包含于某个递增初段以及各项非负。",
+      "hypotheses": "可求和断言承接所有三个前提。正性使全部倒数有定义且为正。",
+      "nonvacuity": "第 98 页的素数平方例子适用该断言，其倒数级数可与所有正整数的平方倒数级数比较而得到收敛。",
+      "quantifiers": "Lean 在固定每个满足无限性、正性及性质 P 的集合后，断言该集合的倒数级数有实数和。",
+      "scope_and_credit": "第 98 页在同一句先提出逐集合收敛猜想，随后提出统一常数上界猜想。此结论对应先提出的收敛主张。该页另以定理陈述密度为零。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "26cad310477f565064194bc4803821bd8d3e90c5ded47065ca2ab3792d133b1c",
+  "repository": "lean4human/L4H-20261215-132010-BD9D-ReciprocalSeriesForSequencesWithPropertyP",
+  "reviewer_operation": "site-review-VQ50qrys3mVeZXiDLGkyDxQYVfvlUmuGFs8Rvhyg3CA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原刊第 97 页先引入严格递增整数序列，再定义性质 P。第 98 页以无限集合为对象给出密度为零的定理，并在“Despite this counter-example”一段中猜想满足性质 P 时倒数级数收敛。双语稿用无限正整数集合承载该问。严格递增整数序列至多有有限个非正项，取正项尾序列保留性质 P，有限个有定义的负倒数项也不影响收敛。零的倒数无定义。原文在同一句接着提出对所有这类集合通用的绝对常数上界。三个子句覆盖当前收敛问的定义域、性质 P 和结论，对应字串逐项取自同一冻结提交的完整 README 和完整 Lean 目标。",
+  "source_digest": "b481e1e09e8ee90b707f80ca05e45054e8168d81cb8a016ce144b339d7c060a8",
+  "target_id": "proposition"
+}
